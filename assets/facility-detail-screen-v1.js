@@ -30,7 +30,7 @@ function cleanState(){
  document.body.classList.toggle('facility-detail-active',!!result.querySelector(':scope > .facility-detail-screen'));
 }
 window.renderDedicatedFacility=({facility,parent,onParent,onBack,onTop})=>{
- const original=[...result.querySelectorAll(':scope > section.group')];
+ const original=[...result.querySelectorAll('.group')];
  const sections={};
  for(const g of original){const name=groupTitle(g);
   if(name.includes('施設の基本情報'))sections.basic=g;
@@ -94,6 +94,24 @@ window.renderDedicatedFacility=({facility,parent,onParent,onBack,onTop})=>{
   list.append(make('h4',null,'当初建設'));
   for(const [label,v] of [['担当',oc.role],['会社',oc.builder||oc.contractor],['備考',oc.note]])if(v)addItem(list,label,v);
   panelNodes.history.prepend(list);
+ }
+ if(facility.v6_history_note){
+   const note=make('div','fd-extra-history');
+   note.append(make('h4',null,'沿革・工事履歴'),make('p','fd-history-note',facility.v6_history_note));
+   panelNodes.history.append(note);
+ }
+ if(Array.isArray(facility.renovations)&&facility.renovations.length){
+   const details=make('details','fd-accordion');
+   details.append(make('summary',null,'改修工事・更新の記録（'+facility.renovations.length+'件）'));
+   for(const [index,renovation] of facility.renovations.entries()){
+      const entry=make('div','fd-extra-history');
+      entry.append(make('h4',null,(index+1)+'．'+(renovation.title||'工事履歴')));
+      for(const [label,value] of [['公表・受注',renovation.year],['受注者',renovation.contractor],['工期・納期',renovation.due],['工事内容',renovation.work],['出典',renovation.source]]){
+         if(value)addItem(entry,label,value);
+      }
+      details.append(entry);
+   }
+   panelNodes.history.append(details);
  }
  if(!panelNodes.history.childElementCount)panelNodes.history.append(make('p','fd-empty','沿革・工事履歴は確認されていません。'));
  accordion(panelNodes.sources,sections.sources,'出典資料・確認内容');
