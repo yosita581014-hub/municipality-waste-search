@@ -9,16 +9,27 @@
  const emit=(el)=>el.dispatchEvent(new Event('change',{bubbles:true}));
  const make=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el};
  const shell=make('section','guided-search');shell.id='guided-search';
- const actions=make('div','guided-actions');
  const intro=make('div','guided-intro');
  const heading=make('h2',null,'何から探しますか？');
- intro.appendChild(heading);
+ const introTop=make('div','guided-intro-top');
+ const restart=make('button','guided-restart','↶ リセット');restart.type='button';
+ introTop.append(heading,restart);
+ intro.appendChild(introTop);
  const choice=make('div','guided-choices');
- const areaButton=make('button','guided-choice','対象・地域から探す');
- const nameButton=make('button','guided-choice','名前から探す');
+ const areaButton=make('button','guided-choice');
+ const nameButton=make('button','guided-choice');
+ const iconMap='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg>';
+ const iconSearch='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>';
+ const renderChoice=(button,icon,title,desc)=>{
+  const pict=make('span','guided-choice-icon');pict.innerHTML=icon;
+  const copy=make('span','guided-choice-copy');
+  copy.append(make('strong',null,title),make('small',null,desc));
+  const arrow=make('span','guided-choice-arrow','›');arrow.setAttribute('aria-hidden','true');
+  button.append(pict,copy,arrow);
+ };
+ renderChoice(areaButton,iconMap,'対象・地域から探す','例：兵庫県の焼却施設を一覧表示');
+ renderChoice(nameButton,iconSearch,'名前から探す','自治体名・施設名を直接入力');
  for(const b of [areaButton,nameButton])b.type='button';
- areaButton.insertAdjacentHTML('beforeend','<small>例：兵庫県の焼却施設を一覧表示</small>');
- nameButton.insertAdjacentHTML('beforeend','<small>例：姫路市、施設名を入力して検索</small>');
  choice.append(areaButton,nameButton);intro.appendChild(choice);
  const modeBar=make('div','guided-mode-bar');
  const back=make('button','guided-back','← 検索方法を変更');back.type='button';
@@ -49,11 +60,14 @@
  form.prepend(shell);
  const hint=document.getElementById('simple-search-hint');if(hint)hint.remove();
  const old=document.getElementById('primary-search-fields');if(old)old.remove();
- let mode=null,advanced=false;
+ let mode=null,advanced=false,hasSearched=false;
  const clearScope=()=>{scope.value='search';prefecture.value='';emit(scope);emit(prefecture)};
  const clearName=()=>{query.value='';query.dispatchEvent(new Event('input',{bubbles:true}))};
  function show(){
-  const active=mode!==null;intro.hidden=active;modeBar.hidden=!active;submitBar.hidden=!active;status.hidden=!active;
+  const active=mode!==null;
+  document.body.classList.toggle('guided-pick-mode',!active);
+  document.body.classList.toggle('guided-before-search',!hasSearched);
+  intro.hidden=active;modeBar.hidden=!active;submitBar.hidden=!active;status.hidden=!active;
   fields.hidden=mode!=='area'&&!advanced;
   nameField.hidden=mode!=='name'&&!advanced;
   extraToggle.hidden=!active;
@@ -74,21 +88,25 @@
   }
  }
  function setMode(next){
-  mode=next;advanced=false;clearScope();clearName();show();
+  mode=next;advanced=false;hasSearched=false;clearScope();clearName();show();
  }
  areaButton.addEventListener('click',()=>setMode('area'));
  nameButton.addEventListener('click',()=>setMode('name'));
- back.addEventListener('click',()=>{mode=null;advanced=false;clearScope();clearName();show()});
+ back.addEventListener('click',()=>{mode=null;advanced=false;hasSearched=false;clearScope();clearName();show()});
  extraToggle.addEventListener('click',()=>{advanced=!advanced;if(!advanced){if(mode==='area')clearName();else clearScope()}show()});
  query.addEventListener('input',show);
- resetAll.addEventListener('click',()=>{clearScope();clearName();advanced=false;show()});
+ resetAll.addEventListener('click',()=>{clearScope();clearName();advanced=false;hasSearched=false;show()});
+ restart.addEventListener('click',()=>{mode=null;advanced=false;hasSearched=false;clearScope();clearName();show()});
  // Existing global reset remains functional and returns to the choice screen.
- document.getElementById('home-button')?.addEventListener('click',()=>{mode=null;advanced=false;requestAnimationFrame(show)});
+ document.getElementById('home-button')?.addEventListener('click',()=>{mode=null;advanced=false;hasSearched=false;requestAnimationFrame(show)});
  // Extra filtering is left untouched; existing sorting and filter code still runs on original elements.
  const advance=document.getElementById('advanced-search');
  if(advance)advance.classList.add('guided-advanced');
  // Preserve original form submit handler; block only an invalid name-only submission.
- form.addEventListener('submit',e=>{if(mode===null||(mode==='name'&&!query.value.trim())){e.preventDefault();e.stopImmediatePropagation();show()}},true);
+ form.addEventListener('submit',e=>{
+  if(mode===null||(mode==='name'&&!query.value.trim())){e.preventDefault();e.stopImmediatePropagation();show();return}
+  hasSearched=true;show();
+ },true);
  show();
  const box=document.querySelector('main > .box');
  if(box&&box.querySelector('#csv')&&!document.getElementById('data-import-details')){
