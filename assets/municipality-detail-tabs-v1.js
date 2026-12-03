@@ -8,7 +8,9 @@
  function syncDetailOnlyWidgets(){
    const visible=!!result.querySelector(':scope > .municipality-detail-layout');
    document.body.classList.toggle('municipality-detail-active',visible);
-   for(const el of [document.getElementById('facility-choice'),document.getElementById('related'),document.querySelector('main > .box'),document.querySelector('main > small')]){
+   const csv=document.getElementById('csv'),importSection=csv?.closest('.box')||csv?.closest('section');
+   const targets=[document.getElementById('facility-choice'),document.getElementById('related'),importSection,document.getElementById('data-import-details'),...document.querySelectorAll('main > small')];
+   for(const el of new Set(targets)){
       if(!el)continue;
       if(visible){el.style.setProperty('display','none','important');el.dataset.municipalityHidden='1'}
       else if(el.dataset.municipalityHidden==='1'){el.style.removeProperty('display');delete el.dataset.municipalityHidden}
@@ -19,7 +21,7 @@
    const groups=[...result.querySelectorAll(':scope > section.group')];
    const overview=groups.find(g=>g.classList.contains('overview-section')&&groupName(g).includes('自治体概要'));
    if(!overview){
-     document.body.classList.remove('municipality-detail-active');
+     syncDetailOnlyWidgets();
      return;
    }
    // Existing municipality renderer has finished; all original source sections stay as DOM nodes.
@@ -57,9 +59,6 @@
    const originals=new Map();
    const facilityGroups=groups.filter(g=>/処理先の焼却施設|自治体が設置する施設|市町村内に所在する施設/.test(groupName(g)));
    const roleLabels={'処理先の焼却施設':'処理先確認済み','自治体が設置する施設':'自治体が設置','市町村内に所在する施設':'市内所在'};
-   const relationshipDetails=node('details','detail-relationships');
-   const rs=node('summary',null,'施設との関係・確認状況を詳しく見る');
-   relationshipDetails.append(rs);
    for(const g of facilityGroups){
      const name=groupName(g);
      const role=Object.entries(roleLabels).find(([key])=>name.includes(key))?.[1]||name;
@@ -70,7 +69,8 @@
        if(!roles.has(key))roles.set(key,[]);
        if(!roles.get(key).includes(role))roles.get(key).push(role);
      }
-     relationshipDetails.append(g);
+     // Original facility cards remain in memory for their working detail links;
+     // displaying them again would duplicate the compact facility summary.
    }
    const facilityTitle=node('h3','detail-panel-title','焼却施設');
    panels.facilities.append(facilityTitle);
@@ -99,7 +99,8 @@
    }
    const note=node('p','detail-relation-note','「処理先」「設置主体」「所在地」は別の関係です。実際の搬入先が未確認の施設は、処理先と断定しません。');
    panels.facilities.append(note);
-   if(facilityGroups.length)panels.facilities.append(relationshipDetails);
+   // No duplicate "facility relationships" expandable section.
+   // The badges on each facility already communicate its confirmed roles.
    // Keep all municipal data and original expanders, but only expose them on demand.
    panels.data.append(node('h3','detail-panel-title','人口・ごみ・年齢などの詳細'));
    const dataGroups=groups.filter(g=>!/自治体概要|処理先の焼却施設|自治体が設置する施設|市町村内に所在する施設|出典/.test(groupName(g)));
