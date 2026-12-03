@@ -1,0 +1,21 @@
+/* Search UI test: target -> region -> optional name. Keep existing element IDs and handlers. */
+#primary-search-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+#primary-search-fields .primary-search-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+#primary-search-fields label{font-size:.83rem;font-weight:800;color:#375569}
+#primary-search-fields select{display:block;width:100%!important;max-width:none!important;min-width:0!important;height:46px!important;box-sizing:border-box;background:#fff;border:1px solid #c5d6df;border-radius:11px;padding:8px 28px 8px 11px!important;font-size:1rem!important;color:#192b3b}
+#primary-search-fields .filter-reset-field{width:100%;display:flex;align-items:center;gap:6px;min-width:0}
+#primary-search-fields .filter-reset-field select{flex:1}
+#primary-search-fields .filter-reset-button{flex:0 0 30px;min-width:30px;max-width:30px}
+#simple-search-hint{font-size:.75rem;color:#627887;margin:8px 2px 0}
+body:not(.dashboard-open) #search{margin:12px 0 12px}
+#search>label[for=q]{font-size:.83rem;color:#375569}
+#sort-controls:has(> #sort-hint:only-child){display:none!important}
+.data-import-collapsed{padding-top:0;margin-top:20px;border-top:0}
+#data-import-details{border:1px solid #dce6ed;border-radius:12px;background:#f8fafc;padding:0}
+#data-import-details>summary{cursor:pointer;list-style:none;font-weight:700;color:#36586a;padding:12px 15px;font-size:.84rem}
+#data-import-details>summary::-webkit-details-marker{display:none}
+#data-import-details>summary:after{content:'＋';float:right}
+#data-import-details[open]>summary:after{content:'−'}
+#data-import-details[open]{padding-bottom:14px}
+#data-import-details> :not(summary){margin-left:15px;margin-right:15px}
+@media(max-width:600px){#primary-search-fields{gap:9px}#primary-search-fields select{font-size:16px!important;height:44px!important}#primary-search-fields .filter-reset-button{min-width:26px;flex-basis:26px;padding:0}#simple-search-hint{line-height:1.55}}
