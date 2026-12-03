@@ -68,3 +68,8 @@ body.guided-before-search:not(.dashboard-open) #active-filter-chips,
 body.guided-before-search:not(.dashboard-open) main>.box,
 body.guided-before-search:not(.dashboard-open) main>small{display:none!important}
 @media(max-width:600px){#guided-search .guided-choice{min-height:80px;padding:13px 14px;gap:13px}#guided-search .guided-choices{gap:10px}}
+
+/* v4: dedicated always-visible submit control. Existing search-row submit stays for legacy handlers. */
+#guided-search .guided-submit-main{display:inline-flex!important;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;min-height:48px;border-radius:11px;background:#087c62;color:#fff;border:1px solid #087c62;font-weight:800;font-size:1rem}
+#guided-search .guided-submit-main:disabled{opacity:.45}
+#guided-search .guided-name #submit-search{display:none!important}
