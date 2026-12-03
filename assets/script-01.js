@@ -3173,7 +3173,32 @@ function searchAndShow(q,selectedFacilityId='',selectedMunicipalityCode='',skipH
  }
  showResult(selected?renderFacility(selected):chosenCity?renderMunicipality(q):browse?'一覧から選択してください。':query?(m.length||fs.length?'候補をタップして選んでください。':'該当する登録データはありません。'):'');
  if(chosenCity&&!selected){addFacilityLinks(m[0]);enhanceMunicipalityView(m[0])}
- if(selected)enhanceFacilityView(selected);
+ if(selected){
+  enhanceFacilityView(selected);
+  if(typeof window.renderDedicatedFacility==='function'){
+   const parent=selectedMunicipalityCode?rows.find(r=>r.municipality_code===selectedMunicipalityCode):null;
+   window.renderDedicatedFacility({
+    facility:selected,
+    parent:parent||null,
+    onParent:()=>{
+     const name=cityLabel(parent);
+     document.getElementById('q').value=name;
+     document.getElementById('sort-scope').value='search';
+     document.getElementById('prefecture-filter').value='';
+     searchAndShow(name,'',parent.municipality_code);
+     document.getElementById('result').scrollIntoView({block:'start',behavior:'instant'});
+    },
+    onBack:()=>{
+     document.getElementById('q').value=selected.name;
+     document.getElementById('sort-scope').value='search';
+     document.getElementById('prefecture-filter').value='';
+     searchAndShow(selected.name);
+     document.getElementById('result').scrollIntoView({block:'start',behavior:'instant'});
+    },
+    onTop:()=>document.getElementById('home-button').click()
+   });
+  }
+ }
  const activeFacility=selected;
  if(activeFacility){
   const linkedCities=serviceLinks.filter(x=>x.facility_id===activeFacility.id).map(x=>rows.find(r=>r.municipality_code===(x.municipality_code==='tokyo23'?'13100':x.municipality_code))).filter(Boolean);const ownerCities=facilityOwnerLinks2024.filter(x=>x.facility_id===activeFacility.id).map(x=>rows.find(r=>r.municipality_code===x.municipality_code)).filter(r=>r&&!linkedCities.some(x=>x.municipality_code===r.municipality_code));
