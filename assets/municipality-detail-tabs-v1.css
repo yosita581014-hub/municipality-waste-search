@@ -48,3 +48,12 @@ body:has(#result > .municipality-detail-layout):not(.dashboard-open) main > .box
 body:has(#result > .municipality-detail-layout):not(.dashboard-open) main > small {
   display:none!important;
 }
+
+/* v4: Only the compact facility summary is shown in the municipality detail.
+   Safeguards also hide legacy switchers and CSV text regardless of their wrapper. */
+body.municipality-detail-active:not(.dashboard-open) #facility-choice,
+body.municipality-detail-active:not(.dashboard-open) #related,
+body.municipality-detail-active:not(.dashboard-open) main .box:has(#csv),
+body.municipality-detail-active:not(.dashboard-open) main #data-import-details,
+body.municipality-detail-active:not(.dashboard-open) main > small,
+body.municipality-detail-active:not(.dashboard-open) #result .detail-relationships{display:none!important}
