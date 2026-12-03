@@ -50,9 +50,9 @@
  query.placeholder='例：姫路市、エコクリーンピアはりま';
  const extraToggle=make('button','guided-extra-toggle');extraToggle.type='button';
  const extra=make('div','guided-extra');
- const submit=document.getElementById('submit-search');
+ const submit=make('button','guided-submit-main','検索する');submit.type='submit';
  const submitBar=make('div','guided-submit');
- if(submit)submitBar.appendChild(submit);
+ submitBar.appendChild(submit);
  const resetAll=make('button','guided-reset','条件をクリア');resetAll.type='button';
  submitBar.appendChild(resetAll);
  const status=make('p','guided-status');
