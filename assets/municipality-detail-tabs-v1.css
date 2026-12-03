@@ -57,3 +57,11 @@ body.municipality-detail-active:not(.dashboard-open) main .box:has(#csv),
 body.municipality-detail-active:not(.dashboard-open) main #data-import-details,
 body.municipality-detail-active:not(.dashboard-open) main > small,
 body.municipality-detail-active:not(.dashboard-open) #result .detail-relationships{display:none!important}
+
+/* v5: Search-only controls must not appear above the municipality detail. */
+body.municipality-detail-active:not(.dashboard-open) #advanced-search,
+body.municipality-detail-active:not(.dashboard-open) #active-filter-chips,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #advanced-search,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #active-filter-chips{
+  display:none!important;
+}
