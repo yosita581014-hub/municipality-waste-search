@@ -33,3 +33,10 @@ body.municipality-detail-active #result{background:transparent;padding:0;overflo
 .detail-tab-panel>.result-details summary{font-size:.87rem}
 .detail-tab-panel>.group{margin:0!important}
 @media(max-width:650px){.municipality-detail-layout{gap:11px}.municipality-detail-top{padding:14px}.detail-city-title{font-size:1.12rem}.detail-tab{font-size:.78rem;padding:11px 2px}.detail-facility-item{padding:13px}.detail-facility-stats{font-size:.73rem}}
+
+/* Municipality detail only: hide redundant global widgets below the tabbed detail.
+   They remain present and operational in the approved main search pages. */
+body.municipality-detail-active:not(.dashboard-open) #facility-choice,
+body.municipality-detail-active:not(.dashboard-open) #related,
+body.municipality-detail-active:not(.dashboard-open) main > .box,
+body.municipality-detail-active:not(.dashboard-open) main > small{display:none!important}
