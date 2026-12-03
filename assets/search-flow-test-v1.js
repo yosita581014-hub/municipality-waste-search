@@ -74,6 +74,7 @@
   extra.hidden=!advanced;
   if(!active){return}
   modeTitle.textContent=mode==='area'?'対象・地域から探す':'名前から探す';
+  if(submit)submit.textContent=mode==='area'?'一覧を表示':'名前で検索';
   extraToggle.textContent=advanced?'− 追加条件を閉じる':(mode==='area'?'＋ 名称でも絞り込む（任意）':'＋ 対象・地域でも絞り込む（任意）');
   if(mode==='name'){
     fields.hidden=!advanced;
