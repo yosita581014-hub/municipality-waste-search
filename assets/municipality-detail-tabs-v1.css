@@ -65,3 +65,19 @@ body:has(#result > .municipality-detail-layout):not(.dashboard-open) #advanced-s
 body:has(#result > .municipality-detail-layout):not(.dashboard-open) #active-filter-chips{
   display:none!important;
 }
+
+/* Detail v6: fully separate search-only controls from municipality result details. */
+body.municipality-detail-active:not(.dashboard-open) #search,
+body.municipality-detail-active:not(.dashboard-open) #advanced-search,
+body.municipality-detail-active:not(.dashboard-open) #active-filter-chips,
+body.municipality-detail-active:not(.dashboard-open) #sort-controls,
+body.municipality-detail-active:not(.dashboard-open) #search-candidates,
+body.municipality-detail-active:not(.dashboard-open) #search-feedback,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #search,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #advanced-search,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #active-filter-chips,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #sort-controls,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #search-candidates,
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #search-feedback{
+ display:none!important;
+}
