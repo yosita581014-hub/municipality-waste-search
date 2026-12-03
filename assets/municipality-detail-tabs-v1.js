@@ -9,11 +9,11 @@
    const visible=!!result.querySelector(':scope > .municipality-detail-layout');
    document.body.classList.toggle('municipality-detail-active',visible);
    const csv=document.getElementById('csv'),importSection=csv?.closest('.box')||csv?.closest('section');
-   const targets=[document.getElementById('facility-choice'),document.getElementById('related'),importSection,document.getElementById('data-import-details'),...document.querySelectorAll('main > small')];
+   const targets=[document.getElementById('search'),document.getElementById('advanced-search'),document.getElementById('active-filter-chips'),document.getElementById('sort-controls'),document.getElementById('search-candidates'),document.getElementById('search-feedback'),document.getElementById('facility-choice'),document.getElementById('related'),importSection,document.getElementById('data-import-details'),...document.querySelectorAll('main > small')];
    for(const el of new Set(targets)){
       if(!el)continue;
-      if(visible){el.style.setProperty('display','none','important');el.dataset.municipalityHidden='1'}
-      else if(el.dataset.municipalityHidden==='1'){el.style.removeProperty('display');delete el.dataset.municipalityHidden}
+      if(visible){if(el.dataset.municipalityHidden!=='1'){el.dataset.municipalityOriginalDisplay=el.style.getPropertyValue('display');el.dataset.municipalityOriginalPriority=el.style.getPropertyPriority('display')}el.style.setProperty('display','none','important');el.dataset.municipalityHidden='1'}
+      else if(el.dataset.municipalityHidden==='1'){const value=el.dataset.municipalityOriginalDisplay,priority=el.dataset.municipalityOriginalPriority;if(value)el.style.setProperty('display',value,priority);else el.style.removeProperty('display');delete el.dataset.municipalityHidden;delete el.dataset.municipalityOriginalDisplay;delete el.dataset.municipalityOriginalPriority}
    }
  }
  function enhance(){
