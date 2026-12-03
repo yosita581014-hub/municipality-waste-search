@@ -69,8 +69,9 @@
        if(!roles.has(key))roles.set(key,[]);
        if(!roles.get(key).includes(role))roles.get(key).push(role);
      }
-     // Original facility cards remain in memory for their working detail links;
-     // displaying them again would duplicate the compact facility summary.
+     // Preserve original card event handlers for the compact summary links,
+     // but detach the old full-size duplicate group from the visible page.
+     g.remove();
    }
    const facilityTitle=node('h3','detail-panel-title','焼却施設');
    panels.facilities.append(facilityTitle);
