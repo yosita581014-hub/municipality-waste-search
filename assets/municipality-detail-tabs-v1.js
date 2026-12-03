@@ -5,6 +5,18 @@
  if(!result)return;
  const node=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
  function groupName(el){return (el.querySelector('h2')?.textContent||'').replace(/[【】]/g,'').trim()}
+ function removeLegacyFacilityGroups(){
+   if(!result.querySelector(':scope > .municipality-detail-layout'))return;
+   // The original renderer may append its large facility sections after the
+   // compact detail UI was mounted; remove any such direct siblings every time.
+   for(const group of result.querySelectorAll(':scope > section.group')){
+     const name=groupName(group);
+     if(group.classList.contains('facility-section')||
+        /処理先の焼却施設|自治体が設置する施設|市町村内に所在する施設/.test(name)){
+       group.remove();
+     }
+   }
+ }
  function syncDetailOnlyWidgets(){
    const visible=!!result.querySelector(':scope > .municipality-detail-layout');
    document.body.classList.toggle('municipality-detail-active',visible);
@@ -17,7 +29,7 @@
    }
  }
  function enhance(){
-   if(result.querySelector(':scope > .municipality-detail-layout')){syncDetailOnlyWidgets();return;}
+   if(result.querySelector(':scope > .municipality-detail-layout')){removeLegacyFacilityGroups();syncDetailOnlyWidgets();return;}
    const groups=[...result.querySelectorAll(':scope > section.group')];
    const overview=groups.find(g=>g.classList.contains('overview-section')&&groupName(g).includes('自治体概要'));
    if(!overview){
@@ -119,6 +131,7 @@
    result.prepend(layout);
    document.body.classList.add('municipality-detail-active');
    selectTab('facilities');
+   removeLegacyFacilityGroups();
    syncDetailOnlyWidgets();
  }
  let pending=false;
