@@ -5,8 +5,17 @@
  if(!result)return;
  const node=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
  function groupName(el){return (el.querySelector('h2')?.textContent||'').replace(/[【】]/g,'').trim()}
+ function syncDetailOnlyWidgets(){
+   const visible=!!result.querySelector(':scope > .municipality-detail-layout');
+   document.body.classList.toggle('municipality-detail-active',visible);
+   for(const el of [document.getElementById('facility-choice'),document.getElementById('related'),document.querySelector('main > .box'),document.querySelector('main > small')]){
+      if(!el)continue;
+      if(visible){el.style.setProperty('display','none','important');el.dataset.municipalityHidden='1'}
+      else if(el.dataset.municipalityHidden==='1'){el.style.removeProperty('display');delete el.dataset.municipalityHidden}
+   }
+ }
  function enhance(){
-   if(result.querySelector(':scope > .municipality-detail-layout'))return;
+   if(result.querySelector(':scope > .municipality-detail-layout')){syncDetailOnlyWidgets();return;}
    const groups=[...result.querySelectorAll(':scope > section.group')];
    const overview=groups.find(g=>g.classList.contains('overview-section')&&groupName(g).includes('自治体概要'));
    if(!overview){
@@ -108,6 +117,7 @@
    result.prepend(layout);
    document.body.classList.add('municipality-detail-active');
    selectTab('facilities');
+   syncDetailOnlyWidgets();
  }
  let pending=false;
  const watcher=new MutationObserver(()=>{
