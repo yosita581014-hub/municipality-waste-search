@@ -81,3 +81,10 @@ body:has(#result > .municipality-detail-layout):not(.dashboard-open) #search-can
 body:has(#result > .municipality-detail-layout):not(.dashboard-open) #search-feedback{
  display:none!important;
 }
+
+/* Detail v8: protect against late-rendered original full-size facility sections. */
+body.municipality-detail-active:not(.dashboard-open) #result > section.group.facility-section,
+body.municipality-detail-active:not(.dashboard-open) #result > section.group:has(>h2:first-child),
+body:has(#result > .municipality-detail-layout):not(.dashboard-open) #result > section.group.facility-section{
+ display:none!important;
+}
