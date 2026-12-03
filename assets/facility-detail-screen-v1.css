@@ -1,0 +1,55 @@
+/* Dedicated facility hierarchy; search/municipality dashboard styles remain unchanged. */
+body.facility-detail-active:not(.dashboard-open) #search,
+body.facility-detail-active:not(.dashboard-open) #sort-controls,
+body.facility-detail-active:not(.dashboard-open) #advanced-search,
+body.facility-detail-active:not(.dashboard-open) #active-filter-chips,
+body.facility-detail-active:not(.dashboard-open) #search-candidates,
+body.facility-detail-active:not(.dashboard-open) #search-feedback,
+body.facility-detail-active:not(.dashboard-open) #facility-choice,
+body.facility-detail-active:not(.dashboard-open) #related,
+body.facility-detail-active:not(.dashboard-open) #nav-actions,
+body.facility-detail-active:not(.dashboard-open) main > .box,
+body.facility-detail-active:not(.dashboard-open) main > small{display:none!important}
+body.facility-detail-active:not(.dashboard-open) #result{padding:0;background:transparent;overflow:visible}
+.fd-header{border-radius:15px;background:linear-gradient(115deg,#173c54,#20666b);padding:19px;color:white}
+.fd-breadcrumb{display:flex;align-items:center;gap:8px;color:#d4e6ee;font-size:.78rem;margin-bottom:13px;flex-wrap:wrap}
+.fd-breadcrumb-link{background:transparent;border:0;padding:3px;color:#e4f3f4;font-size:.78rem;text-decoration:underline}
+.fd-eyebrow{font-size:.73rem;color:#c5e2e7}
+.fd-title{font-size:1.35rem;line-height:1.4;color:white;margin:6px 0}
+.fd-address{color:#dce9ec;font-size:.83rem;margin:3px 0 0}
+.fd-header-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fd-back,.fd-home{background:#ffffff21;border:1px solid #c1e1e654;color:white;padding:10px 13px;border-radius:10px;font-size:.82rem;font-weight:700}
+.facility-detail-screen{display:grid;gap:13px;padding-bottom:25px}
+.fd-overview{padding:15px;border:1px solid #d6e4eb;border-radius:14px;background:white}
+.fd-overview>h3{font-size:1rem;margin:0 0 12px;color:#1b465a}
+.fd-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.fd-metrics .fd-field{padding:12px;background:#edf4f9;border:1px solid #d8e5ef;border-radius:10px}
+.fd-field{min-width:0}
+.fd-field-label{display:block;font-size:.75rem;color:#577080;margin-bottom:3px}
+.fd-field-value{display:block;font-size:1rem;color:#1b3547;overflow-wrap:anywhere;line-height:1.5}
+.fd-summary-lines{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:16px;padding:0 2px}
+.fd-summary-lines .fd-field-value{font-size:.83rem;font-weight:650}
+.fd-status{font-size:.79rem;color:#8b493a;margin:12px 0 0}
+.fd-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e8f0f5;border-radius:11px;padding:4px}
+.fd-tab{min-width:0;background:transparent;color:#496376;padding:12px 4px;font-size:.84rem;font-weight:700;border-radius:9px}
+.fd-tab[aria-selected=true]{background:#173f56;color:white}
+.fd-panel[hidden]{display:none!important}
+.fd-panel{display:grid;gap:9px;padding-top:1px}
+.fd-accordion{border:1px solid #d9e5eb;border-radius:11px;background:#fff;overflow:hidden}
+.fd-accordion>summary{padding:14px 13px;cursor:pointer;font-size:.87rem;font-weight:750;color:#244d60}
+.fd-original-group{margin:0!important;padding:12px!important;background:#fff!important;border:0!important;border-top:1px solid #e4edf2!important;border-radius:0!important;box-shadow:none!important}
+.fd-original-group h2{display:none}
+.fd-original-group .row{margin:7px 0;font-size:.84rem;line-height:1.7;overflow-wrap:anywhere}
+.fd-extra-history{border:1px solid #d8e5e9;border-radius:11px;padding:13px;background:white}
+.fd-extra-history h4{margin:0 0 10px}
+.fd-empty{padding:15px;background:#f5f8fa;border-radius:10px;color:#607787;font-size:.84rem;margin:0}
+@media(max-width:600px){
+ .fd-header{padding:15px}
+ .fd-title{font-size:1.2rem}
+ .fd-overview{padding:12px}
+ .fd-metrics .fd-field{padding:10px}
+ .fd-summary-lines{grid-template-columns:1fr;gap:9px}
+ .fd-summary-lines .fd-field{display:grid;grid-template-columns:100px minmax(0,1fr);gap:7px}
+ .fd-summary-lines .fd-field-value{font-size:.84rem}
+ .fd-tab{font-size:.78rem}
+}
