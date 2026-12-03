@@ -4,7 +4,7 @@
  const main=document.querySelector('main'),hero=main.querySelector('.hero');
  const tabs=document.createElement('nav');tabs.className='page-tabs';tabs.setAttribute('aria-label','ページ切り替え');
  const searchTab=document.createElement('button'),dashTab=document.createElement('button');
- searchTab.type=dashTab.type='button';searchTab.textContent='検索';dashTab.textContent='ダッシュボード';tabs.append(searchTab,dashTab);hero.after(tabs);
+ searchTab.type=dashTab.type='button';searchTab.textContent='施設を探す';dashTab.textContent='データを見る';tabs.append(searchTab,dashTab);hero.after(tabs);
  const dashboard=document.createElement('section');dashboard.id='dashboard';dashboard.hidden=true;tabs.after(dashboard);
  const head=document.createElement('div');head.className='dash-head';
  const heading=document.createElement('div');heading.innerHTML='<h2>焼却施設ダッシュボード</h2><p>全国の施設を、件数・規模・稼働年数で見渡す</p>';
