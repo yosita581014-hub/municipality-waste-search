@@ -406,7 +406,7 @@ makeParticles();
 function choose(k){selected=k;let d=devices[k];$("devtitle").textContent=d[0];$("devdesc").textContent=d[1];$("devwhen").textContent=d[2];$("devcheck").textContent=d[3];document.querySelectorAll("[data-device]").forEach(n=>n.classList.toggle("selected",n.dataset.device===k));document.querySelectorAll("[data-devbutton]").forEach(n=>n.classList.toggle("active",n.dataset.devbutton===k))}
 Object.entries(devices).forEach(([k,v])=>{let b=document.createElement("button");b.textContent=v[0];b.dataset.devbutton=k;b.onclick=()=>choose(k);$("devices").appendChild(b)});
 document.querySelectorAll("svg [data-device]").forEach(e=>e.addEventListener("click",()=>choose(e.dataset.device)));
-document.querySelectorAll("#steps [data-stage]").forEach(b=>{b.onclick=()=>{time=Number(b.dataset.stage)*4+(Number(b.dataset.stage)===4?1.7:0);playing=false;render(true)}});
+document.querySelectorAll("#steps [data-stage]").forEach(b=>{b.onclick=()=>{time=Number(b.dataset.stage)*4+(Number(b.dataset.stage)===4?.28:0);playing=false;render(true)}});
 
 const burstChunks=[];
 (function setupBurst(){
@@ -450,7 +450,7 @@ function updateDustBuildup(stage,f){
    coating.setAttribute("opacity",String(isV19Breakaway?.2+oldLevel*.77:.25+level*.70));
    grains.setAttribute("opacity",String(isV19Breakaway?.1+oldLevel*.84:.15+level*.65));
  });
- // One sudden synchronized detachment, then coherent cake slabs tumble into hopper.
+ // All four bags release together; free-fall first, then slide on the actual tapered walls.
  const release=stage===4||stage===5;
  const progress=stage===4?.64*f:stage===5?.64+.36*f:1;
  $("dustAvalanche").style.display=release?"":"none";
@@ -532,9 +532,9 @@ $("dpAlarm").textContent=thresholdReached ? "● 逆洗設定差圧に到達 →
 $("dpHighZone").setAttribute("opacity",thresholdReached||alarmLatched?"0.18":"0");
 $("dpHighZone").setAttribute("class",thresholdReached||alarmLatched?"dp-alert-pulse":"");
 $("dpHighLabel").style.display=thresholdReached||alarmLatched?"":"none";
-$("dp").textContent=dp.toFixed(2)+" kPa";$("valve").textContent=p[4];$("cake").textContent=p[5];
+$("dp").textContent=dp.toFixed(2)+" kPa";$("valve").textContent=i===4&&f>=.22?"閉（噴射後）":p[4];$("cake").textContent=p[5];
 $("dpLive").textContent=dp.toFixed(2)+" kPa";
-$("valveLive").textContent=p[4];$("cakeLive").textContent=p[5];
+$("valveLive").textContent=i===4&&f>=.22?"閉":p[4];$("cakeLive").textContent=p[5];
 $("cakeLive").style.color=(thresholdReached||alarmLatched)?"#bd1c16":"";
 $("cake").style.color=(thresholdReached||alarmLatched)?"#bd1c16":"";
 
@@ -560,7 +560,7 @@ bg.querySelectorAll("[data-bag]").forEach((g,j)=>{
 updateDustBuildup(i,f);
 positionParticles();document.querySelectorAll("#steps button").forEach((b,j)=>b.classList.toggle("active",i===j))
 }
-$("play").onclick=()=>{playing=!playing;last=0;render(false)};$("next").onclick=()=>{time=((Math.floor(time/4)+1)%7)*4;if(Math.floor(time/4)===4)time+=1.7;playing=false;render(true)};$("reset").onclick=()=>{time=0;playing=false;render(true)};$("speed").onclick=()=>{speed=speed===1?1.5:speed===1.5?.5:1;$("speed").textContent="速度 ×"+speed};
+$("play").onclick=()=>{playing=!playing;last=0;render(false)};$("next").onclick=()=>{time=((Math.floor(time/4)+1)%7)*4;if(Math.floor(time/4)===4)time+=.28;playing=false;render(true)};$("reset").onclick=()=>{time=0;playing=false;render(true)};$("speed").onclick=()=>{speed=speed===1?1.5:speed===1.5?.5:1;$("speed").textContent="速度 ×"+speed};
 $("seek").oninput=e=>{time=Number(e.target.value)/10;playing=false;render(true)};
 function tick(ts){if(playing&&last){const dt=Math.min((ts-last)/1000,.1);time+=dt*speed;particleClock+=dt*speed;if(time>=28)time=0;render(false)}last=ts;requestAnimationFrame(tick)}
 
